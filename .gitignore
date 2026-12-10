@@ -161,3 +161,5 @@ yarn-debug.log*
 yarn-error.log*
 backend/collected_static/
 backend/static/
+backend/collected_static/
+backend/static/
