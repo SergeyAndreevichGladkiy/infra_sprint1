@@ -9,6 +9,7 @@ from PIL import Image
 BASE_DIR = Path(__file__).resolve().parent.parent
 BACKEND_DIR_NAME = 'backend'
 FRONTEND_DIR_NAME = 'frontend'
+INFRA_DIR_NAME = 'infra'
 DEPLOY_INFO_FILE_NAME = 'kittygram_site.txt'
 KITTYGRAM_LINK_KEY = 'name_kittygram'
 TASKI_LINK_KEY = 'name_taski'
