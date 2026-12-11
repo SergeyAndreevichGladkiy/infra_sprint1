@@ -5,6 +5,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get('SECRET_KEY')
 
+DEBUG = False
+
 ALLOWED_HOSTS = ['51.250.95.3', '127.0.0.1', 'localhost', 'procoms.sytes.net']
 
 INSTALLED_APPS = [
