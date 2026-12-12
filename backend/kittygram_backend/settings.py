@@ -3,11 +3,11 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get('SECRET_KEY')
-
 DEBUG = False
 
-ALLOWED_HOSTS = ['51.250.95.3', '127.0.0.1', 'localhost', 'procoms.sytes.net']
+ALLOWED_HOSTS = ['procoms.sytes.net', '51.250.95.3', '127.0.0.1', 'localhost']
+
+SECRET_KEY = os.getenv('SECRET_KEY')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -90,11 +90,11 @@ USE_L10N = True
 USE_TZ = True
 
 
-STATIC_URL = '/static/'
+STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'collected_static'
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'var/www/kittygram/media'
+MEDIA_URL = 'media/'
+MEDIA_ROOT = '/var/www/kittygram/media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
