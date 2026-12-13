@@ -37,8 +37,6 @@ server {
 
 
 }
-
-# Новый блок для Kittygram
 server {
     server_name 51.250.95.3 procoms.sytes.net;
 
@@ -55,6 +53,7 @@ server {
     }
 
     location /media/ {
+        root /var/www/kittgram;
         alias /var/www/kittygram/media/;
     }
 
@@ -70,6 +69,7 @@ server {
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
 
+
 }
 
 server {
@@ -77,9 +77,8 @@ server {
         return 301 https://$host$request_uri;
     } # managed by Certbot
 
-
-    server_name 51.250.95.3 procoms.sytes.net;
     listen 80;
+    server_name 51.250.95.3 procoms.sytes.net;
     return 404; # managed by Certbot
 
 
