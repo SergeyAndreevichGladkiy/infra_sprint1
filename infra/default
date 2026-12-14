@@ -3,11 +3,13 @@ server {
 
     location /api/ {
         proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $http_host;
     }
     
     # Новый блок.
     location /admin/ {
         proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $http_host;
     }
 
     location / {
@@ -38,7 +40,7 @@ server {
 
 }
 server {
-    server_name 51.250.95.3 procoms.sytes.net;
+    server_name procoms.sytes.net;
 
     location /api/ {
         proxy_pass http://127.0.0.1:8080;
@@ -53,7 +55,6 @@ server {
     }
 
     location /media/ {
-        root /var/www/kittgram;
         alias /var/www/kittygram/media/;
     }
 
@@ -78,8 +79,6 @@ server {
     } # managed by Certbot
 
     listen 80;
-    server_name 51.250.95.3 procoms.sytes.net;
+    server_name procoms.sytes.net;
     return 404; # managed by Certbot
-
-
 }

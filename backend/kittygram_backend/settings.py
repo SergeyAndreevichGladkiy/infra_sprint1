@@ -7,7 +7,7 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['procoms.sytes.net', '51.250.95.3', '127.0.0.1', 'localhost']
 
-SECRET_KEY = os.getenv('SECRET_KEY')
+SECRET_KEY = os.getenv('SECRET_KEY', 'default-secret-key')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -90,7 +90,7 @@ USE_L10N = True
 USE_TZ = True
 
 
-STATIC_URL = 'static_backend/'
+STATIC_URL = '/static_backend/'
 STATIC_ROOT = BASE_DIR / 'static_backend'
 
 MEDIA_URL = '/media/'
